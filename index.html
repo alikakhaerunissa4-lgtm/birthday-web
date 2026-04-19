@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>happy birthday puteeeee💖</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  /* 🌸 PINK GRADIENT */
+  background: linear-gradient(135deg, #ff9a9e, #fecfef, #fcb69f);
+  color: #b63667;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+/* halaman */
+.page {
+  height: 100vh;
+  width: 100vw;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: 1s;
+}
+
+.page.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* tombol aesthetic */
+.button {
+  background: rgb(247, 144, 195);
+  color: #1a1919;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: 0.3s;
+}
+
+.button:hover {
+  background: #9ba3a7;
+  color: rgb(173, 65, 119);
+}
+
+/* foto utama */
+img {
+  max-width: 250px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+/* SLIDE FOTO */
+.slider {
+  width: 250px;
+  height: 250px;
+  overflow: hidden;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.slides {
+  display: flex;
+  width: 100%;
+  animation: slide 9s infinite;
+}
+
+.slides img {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+}
+
+/* animasi slide */
+@keyframes slide {
+  0% { transform: translateX(0); }
+  33% { transform: translateX(-250px); }
+  66% { transform: translateX(-500px); }
+  100% { transform: translateX(0); }
+}
+
+/* surat */
+.letter {
+  white-space: pre-line;
+  max-width: 500px;
+  font-size: 1rem;
+  text-align: center;
+}
+
+/* falling love */
+.falling {
+  position: fixed;
+  top: -20px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <img src="1.gif">
+  <h1>Happy Birthday puteeee 💕</h1>
+  <p>your next surprise is just a click away ✨</p>
+  <button class="button" onclick="goToPage(2)">tap 🎁</button>
+</div>
+
+<!-- PAGE 2 (SLIDE FOTO) -->
+<div class="page" id="page2">
+
+  <div class="slider">
+    <div class="slides">
+      <img src="foto1.jpg">
+      <img src="foto2.jpg">
+      <img src="foto3.jpg">
+    </div>
+  </div>
+
+  <p>our memories 💖</p>
+  <button class="button" onclick="goToPage(3)">next 💌</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h2>My temen kandung 💕</h2>
+  <div class="letter" id="letterText"></div>
+</div>
+
+<!-- MUSIK -->
+<audio id="bg-music" src="Party.mp3" loop></audio>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+const text = `happy birthday to my bestie 💕
+
+Happy birthday to the person who knows all my secrets and still likes me! 
+Thank you so much for always being there for me through every high and low. 
+I truly cherish our friendship more than words can say.
+On your special day, I wish you nothing but endless happiness, great health, 
+and I hope you stay as beautiful as you are—inside and out. 
+May this year be a turning point where all your hard work finally pays off. 
+Let’s make this year absolutely unforgettable together! I'm always here to support you.
+semoga kamu selalu bahagia, sehat, dan makin cantik, 💖
+
+i'm lucky to have u ✨`;
+
+function goToPage(num) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + num).classList.add('active');
+
+  if (num === 3) {
+    document.getElementById("bg-music").play();
+    confetti();
+    typeText();
+    startLove();
+  }
+}
+
+function typeText() {
+  let i = 0;
+  let el = document.getElementById("letterText");
+  el.innerHTML = "";
+
+  function typing() {
+    if (i < text.length) {
+      el.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, 40);
+    }
+  }
+  typing();
+}
+
+/* love jatuh */
+function startLove() {
+  setInterval(() => {
+    let love = document.createElement("div");
+    love.className = "falling";
+    love.innerHTML = "💖";
+    love.style.left = Math.random() * 100 + "vw";
+    love.style.animationDuration = (3 + Math.random() * 2) + "s";
+    document.body.appendChild(love);
+
+    setTimeout(() => love.remove(), 5000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
